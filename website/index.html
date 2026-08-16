@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synthocraft</title>
+    <link rel="stylesheet" href="static/styles.css">
+    <style>
+        /* Additional CSS styling */
+        #trainModelSection {
+            margin-top: 20px;
+        }
+        #trainModelSection button {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        #trainModelSection button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Synthocraft</h1>
+        <form id="uploadForm" enctype="multipart/form-data">
+            <div id="uploadSection">
+                <input type="file" name="file" id="datasetInput" accept=".zip">
+                <input type="submit" onclick="upload_file()" value="Upload Dataset (ZIP)">
+            </div>
+            <div id="trainModelSection" style="margin-top: 20px;">
+                <button type="button" onclick="trainModel()">Train Model</button>
+            </div>
+        </form>
+        
+        <div id="loading" style="display: none;">
+            <div class="lds-ring"><div></div><div></div><div></div><div></div></div>
+            <p id="progressText">Uploading Dataset...</p>
+        </div>
+        
+        <div id="options" style="display: block;">
+            <label for="numImages">Number of Images to Generate:</label>
+            <input type="number" id="numImages" min="1" value="10">
+            <button onclick="generateImages()">Generate Images</button>
+        </div>
+        
+        <div id="imageContainer">
+            <!-- Original and augmented images will be displayed here -->
+        </div>
+        
+        <div id="downloadSection" style="display: block;">
+            <a id="downloadLink" href="#" download="augmented_images.zip">Download Augmented Images</a>
+        </div>
+    </div>
+
+    <script src="static/script.js"></script>
+</body>
+</html>
